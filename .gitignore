@@ -1,5 +1,9 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
-data/processed/
 *.pyc
+data/processed/*
+!data/processed/.gitkeep
+outputs/analysis/*
+!outputs/analysis/.gitkeep
+.streamlit/secrets.toml
