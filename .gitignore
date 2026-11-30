@@ -1,6 +1,8 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+.pytest_cache/
+pytest-of-*/
 *.pyc
 data/processed/*
 !data/processed/.gitkeep

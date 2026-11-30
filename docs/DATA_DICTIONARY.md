@@ -221,3 +221,21 @@ Grain: one row per health system region per survey year (annual staff survey, fi
 | international\_recruit\_pct | decimal | percent | 1 | Share of practising doctors trained abroad |
 
 &nbsp;
+
+---
+
+## Audit supplement (observed by the CareSignal team, 2026-11-30)
+
+Everything above this line is the challenge source, preserved unchanged. What follows is observed from `data/raw/*.csv`.
+
+> All figures are synthetic training data, never real-world national statistics.
+
+**Validation verdict:** clean. Zero missing cells, zero duplicate rows, unique primary keys, zero orphaned foreign keys, all ranges valid, all categories exact, both grain identities exact (212 × 28 = 5,936; 212 × 7 = 1,484). No cleaning performed. Full evidence in [DATA_QUALITY_REPORT.md](DATA_QUALITY_REPORT.md).
+
+**Observed pandas dtypes:** country 2× int64 / 1× float64 / 2× bool / 4× str; date 3× int64 / 1× bool / 5× str (quarter dates need explicit parsing); health_system 4× int64 / 3× str; fact_health_performance 4× int64 keys / 12× float64 / 1× int64 (`health_spend_per_capita_usd`); workforce 5× int64 / 5× float64.
+
+**Binding join rules:** workforce joins performance on `(system_id, year)` and stays labelled annual — never expand 1,484 annual rows into quarterly measurements. Keep `health_system → country` inactive; the fact row's `country_id` already equals its region's on all 7,420 fact rows.
+
+**Threshold calibration (observed):** at the audit-stage defaults, ICU ≥ 90 flags 2.1% (selective), vacancy ≥ 10 flags 26.5%, while ED ≤ 75 (48.1%), elective ≥ 12 wks (45.8%) and burnout ≥ 60 (78.6%) sit near the median or p25 and are weak alone. Quartile-implied ~25%-selectivity candidates: ED ≤ 70, elective ≥ 15 wks, burnout ≥ 70. (Superseded by the implemented red/amber bands in [METHODOLOGY.md](METHODOLOGY.md); rates kept as historical calibration.)
+
+**Validated copies:** `data/processed/*.parquet` are dtype-standardised, value-identical copies of raw. Summary metrics: `outputs/analysis/data_quality_summary.csv`.

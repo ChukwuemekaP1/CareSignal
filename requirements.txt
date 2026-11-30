@@ -6,3 +6,4 @@ scipy
 pyarrow
 jupyter
 matplotlib
+pytest

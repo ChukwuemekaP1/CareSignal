@@ -1,30 +1,23 @@
 # CareSignal — Team Tasks
 
-## Done (shell stage)
+## Done (submission stage)
 
 - [x] Repository structure: `app.py`, `src/`, `pages/`, `data/raw/`, `data/processed/`, `outputs/analysis/`, `tests/`, `docs/`
-- [x] `requirements.txt`, `.gitignore`, `README.md`
-- [x] `docs/PROJECT_BRIEF.md`, `docs/METHODOLOGY.md`, `docs/TEAM_TASKS.md`
-- [x] `app.py` shell with navigation, synthetic labels and data-availability checks
-- [x] App starts with `streamlit run app.py`
+- [x] `requirements.txt`, `.gitignore`, `README.md` (full install + run instructions)
+- [x] All docs: brief, dictionary, quality report, findings, problem definition, methodology, executive summary
+- [x] Data layer: `data_loader` (parquet + CSV fallback), `validate`, `panel` with correct grain
+- [x] Analytical engine: `radar`, `capacity`, `elective`, `workforce`, `efficiency`, `equity`, `thresholds`
+- [x] Six-section Streamlit product with filters, drill-down, recommendations and evidence section
+- [x] 22 pytest cases green; all pages smoke-tested headless; filters and drill-down interaction-tested
+- [x] Missing-data setup message verified; synthetic labels on every page; thresholds visible
+- [x] Ranking output cross-checked against source data (10/10 totals exact)
 
-## Next: data layer (`src/`)
+## Optional follow-ups (post-submission)
 
-- [ ] `src/data_loader.py` — load the five CSVs with dtype handling and clear errors
-- [ ] `src/validate.py` — row counts, key integrity, range checks
-- [ ] `src/preprocess.py` — quarterly panel joining performance, workforce, system, country, date
-
-## Next: radar module (`src/` + `pages/`)
-
-- [ ] `src/radar.py` — four-front threshold breaches and overlap rule (no composite score)
-- [ ] Radar page — threshold controls, flagged regions table, sensitivity scenarios
-- [ ] Recovery page — pre/during/post pandemic comparisons per region and country
-
-## Next: quality and delivery
-
-- [ ] `tests/` — data-presence test, loader test, radar-rule test on hand-built fixtures
-- [ ] README run instructions verified on a fresh checkout
-- [ ] Final pass: every chart labelled synthetic, every threshold visible
+- [ ] Threshold scenario controls on the radar page (strict/loose sensitivity trio)
+- [ ] Demo walkthrough script for the judges
+- [ ] Remove redundant `.gitkeep` files now that folders hold real files
+- [ ] Consider trimming unused `jupyter`/`matplotlib`/`scipy` requirements (verified harmless, only slow installs)
 
 ## Working agreements
 
